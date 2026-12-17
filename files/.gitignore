@@ -1,0 +1,20 @@
+# Python & virtual environment
+venv/
+__pycache__/
+*.pyc
+.env
+
+# dbt generated artifacts & local user id
+target/
+dbt_packages/
+logs/
+.user.yml
+profiles.yml
+
+# Local DuckDB database files
+warehouse/*.duckdb
+warehouse/*.duckdb.wal
+
+# macOS / VS Code
+.DS_Store
+.vscode/

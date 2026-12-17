@@ -1,0 +1,21 @@
+version: 2
+
+sources:
+  - name: raw
+    database: COLLECTION
+    schema: RAW
+    description: "Raw retail data from seaweed s3 buckets"
+    loaded_at_field: _ingested_at
+    tables:
+      - name: orders
+        description: "Retail order summary"
+      - name: order_items
+        description: "Order details, child of Orders"
+      - name: product_reviews
+        description: "Product reviews"
+      - name: product_categories
+        description: "Product categories"
+      - name: products
+        description: "Product details"
+      - name: users
+        description: "User details"

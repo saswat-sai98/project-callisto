@@ -1,0 +1,23 @@
+s3:
+  endpoint_host: "localhost:9000"
+  endpoint_url: "http://localhost:9000"
+  access_key: "<put your access key>"
+  secret_key: "<put your password>"
+  region: "us-east-1"
+  use_ssl: false
+  url_style: "path"
+  buckets:
+    raw_landing: "raw-landing"
+    retail_raw: "retail-raw"
+
+duckdb:
+  db_filename: "COLLECTION.duckdb"
+  catalog_name: "COLLECTION"
+  schemas:
+    raw: "RAW"
+    silver: "SILVER"
+    gold: "GOLD"
+
+kafka:
+  bootstrap_servers: "127.0.0.1:9092"
+  topic_orders: "ecommerce.orders.v1"

@@ -1,0 +1,14 @@
+{
+  "identities": [
+    {
+      "name": "<user input>",
+      "credentials": [
+        {
+          "accessKey": "<put your access key>",
+          "secretKey": "<put your password>"
+        }
+      ],
+      "actions": ["Admin", "Read", "List", "Tagging", "Write"]
+    }
+  ]
+}

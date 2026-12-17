@@ -1,0 +1,25 @@
+category_id,slug,name,url
+PCAT-001,beauty,Beauty,https://dummyjson.com/products/category/beauty
+PCAT-002,fragrances,Fragrances,https://dummyjson.com/products/category/fragrances
+PCAT-003,furniture,Furniture,https://dummyjson.com/products/category/furniture
+PCAT-004,groceries,Groceries,https://dummyjson.com/products/category/groceries
+PCAT-005,home-decoration,Home Decoration,https://dummyjson.com/products/category/home-decoration
+PCAT-006,kitchen-accessories,Kitchen Accessories,https://dummyjson.com/products/category/kitchen-accessories
+PCAT-007,laptops,Laptops,https://dummyjson.com/products/category/laptops
+PCAT-008,mens-shirts,Mens Shirts,https://dummyjson.com/products/category/mens-shirts
+PCAT-009,mens-shoes,Mens Shoes,https://dummyjson.com/products/category/mens-shoes
+PCAT-010,mens-watches,Mens Watches,https://dummyjson.com/products/category/mens-watches
+PCAT-011,mobile-accessories,Mobile Accessories,https://dummyjson.com/products/category/mobile-accessories
+PCAT-012,motorcycle,Motorcycle,https://dummyjson.com/products/category/motorcycle
+PCAT-013,skin-care,Skin Care,https://dummyjson.com/products/category/skin-care
+PCAT-014,smartphones,Smartphones,https://dummyjson.com/products/category/smartphones
+PCAT-015,sports-accessories,Sports Accessories,https://dummyjson.com/products/category/sports-accessories
+PCAT-016,sunglasses,Sunglasses,https://dummyjson.com/products/category/sunglasses
+PCAT-017,tablets,Tablets,https://dummyjson.com/products/category/tablets
+PCAT-018,tops,Tops,https://dummyjson.com/products/category/tops
+PCAT-019,vehicle,Vehicle,https://dummyjson.com/products/category/vehicle
+PCAT-020,womens-bags,Womens Bags,https://dummyjson.com/products/category/womens-bags
+PCAT-021,womens-dresses,Womens Dresses,https://dummyjson.com/products/category/womens-dresses
+PCAT-022,womens-jewellery,Womens Jewellery,https://dummyjson.com/products/category/womens-jewellery
+PCAT-023,womens-shoes,Womens Shoes,https://dummyjson.com/products/category/womens-shoes
+PCAT-024,womens-watches,Womens Watches,https://dummyjson.com/products/category/womens-watches

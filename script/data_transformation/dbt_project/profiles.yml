@@ -1,0 +1,17 @@
+COLLECTION:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: "../../../warehouse/COLLECTION.duckdb"
+      schema: SILVER
+      threads: 4
+      extensions:
+        - httpfs
+      settings:
+        s3_region: us-east-1
+        s3_endpoint: "localhost:9000"
+        s3_access_key_id: "<put your access key>"
+        s3_secret_access_key: "<put your password>"
+        s3_use_ssl: false
+        s3_url_style: "path"

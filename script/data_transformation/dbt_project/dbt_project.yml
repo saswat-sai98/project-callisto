@@ -1,0 +1,37 @@
+name: 'project_callisto'
+version: '1.0.0'
+config-version: 2
+
+profile: 'COLLECTION'
+flags:
+  send_anonymous_usage_stats: false
+
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+docs-paths: ["docs"]
+
+models:
+  project_callisto:
+    +materialized: view
+
+
+    raw:
+      +materialized: incremental
+      +database: COLLECTION
+      +schema: RAW
+    staging:
+      +materialized: view
+      +database: COLLECTION
+      +schema: STAGE 
+    intermediate:
+      +materialized: incremental
+      +database: COLLECTION
+      +schema: ENRICHED
+    mart:
+      +materialized: table
+      +database: COLLECTION
+      +schema: ENRICHED
