@@ -9,6 +9,7 @@ s3:
   buckets:
     raw_landing: "raw-landing"
     retail_raw: "retail-raw"
+    ssot: "files"
 
 duckdb:
   db_filename: "COLLECTION.duckdb"
@@ -20,4 +21,10 @@ duckdb:
 
 kafka:
   bootstrap_servers: "127.0.0.1:9092"
-  topic_orders: "ecommerce.orders.v1"
+  topic_orders: "orders"
+  topic_order_items: "order_items"
+  topic_products: "products"
+  topic_product_categories: "product_categories"
+  topic_product_reviews: "product_reviews"
+  topic_users: "users"
+
