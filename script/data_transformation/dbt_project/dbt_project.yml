@@ -19,10 +19,12 @@ models:
     +materialized: view
 
 
-    raw:
+    silver:
       +materialized: incremental
       +database: COLLECTION
-      +schema: RAW
+      +schema: SILVER
+      +pre-hook: "{{ audit_job_run_start(this) }}"
+      +post-hook: "{{ audit_job_run_end(this) }}"
     staging:
       +materialized: view
       +database: COLLECTION

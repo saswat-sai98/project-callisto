@@ -1,0 +1,7 @@
+python -c "
+import duckdb
+con = duckdb.connect('warehouse/COLLECTION.duckdb')
+con.execute('INSTALL ui; LOAD ui; CALL start_ui();')
+input('DuckDB UI is running. Press Enter to stop...')
+con.close()
+"
