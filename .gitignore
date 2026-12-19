@@ -24,3 +24,6 @@ docker-compose.yml
 s3_config.json
 settings.yaml
 notes.txt
+
+#folders
+test/
