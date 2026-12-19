@@ -18,3 +18,9 @@ warehouse/*.duckdb.wal
 # macOS / VS Code
 .DS_Store
 .vscode/
+
+#creds
+docker-compose.yml
+s3_config.json
+settings.yaml
+notes.txt
