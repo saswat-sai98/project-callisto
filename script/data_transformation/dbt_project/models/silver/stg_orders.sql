@@ -18,15 +18,24 @@ with src as (
     ,updated_at
     ,_ingested_at
     ,'{{ invocation_id }}' as _invocation_id
+    ,is_deleted
 
     from {{ source('raw','orders') }}
 
     {% if is_incremental()%}
-        where _ingested_at > (select max(_ingested_at) from {{ this }} ) and is_deleted = False
-    {% else %}
-        where is_deleted = False
+        where _ingested_at > (select max(_ingested_at) from {{ this }} )
     {% endif %}
 ) 
 
-select * from src
-qualify row_number() over (partition by cart_id order by updated_at desc) =1
+select cart_id
+    ,total
+    ,discountedTotal
+    ,user_id
+    ,totalProducts
+    ,totalQuantity
+    ,updated_at
+    ,_ingested_at
+    ,_invocation_id
+    ,is_deleted
+    from src
+    {{ qualify_on_grain(['cart_id']) }}
