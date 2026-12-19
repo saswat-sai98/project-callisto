@@ -1,6 +1,6 @@
 # Project Callisto — Modern Data Stack (MDS) Playground
 
-A one-stop, locally runnable **Modern Data Stack (MDS) sandbox** built for learning, tinkering, and experimenting with end-to-end data engineering—covering **source data control, streaming CDC, cloud-style S3 object storage, batch database ingestion, SQL modeling, audit logging, and orchestration** using open-source tools.
+A one-stop, locally runnable **Modern Data Stack (MDS) sandbox** built for learning, tinkering, and experimenting with end-to-end data engineering—covering **source data control, incremental source simulation, cloud-style S3 object storage, batch database ingestion, SQL modeling, audit logging, and orchestration** using open-source tools.
 
 ---
 
@@ -8,7 +8,7 @@ A one-stop, locally runnable **Modern Data Stack (MDS) sandbox** built for learn
 
 Modern data platforms combine many moving parts across storage, streaming, ingestion, transformation, governance, and serving. **Project Callisto** brings these layers together on your local machine with zero cloud spend so you can:
 
-- Experiment with **Single Source of Truth (SSOT) & CDC event generation** (`INSERT`, `UPDATE`, `DELETE`, soft deletes, referential integrity).
+- Experiment with **Single Source of Truth (SSOT) & incremental source simulation** (`INSERT`, `UPDATE`, `DELETE`, soft deletes, referential integrity).
 - Test **S3-compatible object storage** patterns (CSV snapshots vs. Hive-partitioned Parquet micro-batches).
 - Practice **full vs. incremental database loading**, deduplication, watermarking, and audit tables.
 - Build and iterate on **dbt Core** transformations, Jinja macros, model hooks, and documentation.
@@ -22,7 +22,7 @@ Modern data platforms combine many moving parts across storage, streaming, inges
 | :--- | :--- | :--- |
 | **Infrastructure** | **Docker Compose** | Runs local SeaweedFS S3 & Apache Kafka containers |
 | **Object Storage (S3)** | **SeaweedFS** | S3-compatible storage (`files/source_csv/` & `retail-raw/kafka_/`) |
-| **Source Data Control / CDC** | **Apache Kafka** + **Python** | Write-first SSOT updates & relational CDC event streaming |
+| **Source Data Control / Incremental Source Simulation** | **Apache Kafka** + **Python** | Write-first SSOT updates & relational incremental source simulation via event streaming |
 | **Batch Ingestion** | **Python** + **DuckDB (`httpfs`)** | Parameterized `full` & `incremental` S3-to-DuckDB loader with audit logs |
 | **Analytical Warehouse** | **DuckDB** (`COLLECTION.duckdb`) | Embedded OLAP database (`RAW`, `SILVER`, `logs` schemas) |
 | **Transformation & Docs** | **dbt Core** (`dbt-duckdb`) | Incremental `merge` models, Jinja macros, audit hooks, lineage docs |
@@ -34,7 +34,7 @@ Modern data platforms combine many moving parts across storage, streaming, inges
 ```mermaid
 flowchart LR
     CSV["Seed CSVs<br/>(files/*.csv)"] -->|"seed_s3_dump.py"| SSOT["SeaweedFS S3<br/>s3://files/source_csv/"]
-    SSOT -->|"entity_producer.py<br/>(SSOT write + CDC)"| Kafka["Apache Kafka<br/>(6 Entity Topics)"]
+    SSOT -->|"entity_producer.py<br/>(SSOT write + incremental source simulation)"| Kafka["Apache Kafka<br/>(6 Entity Topics)"]
     Kafka -->|"entity_consumer.py<br/>(Parquet micro-batches)"| RawS3["SeaweedFS S3<br/>s3://retail-raw/kafka_/"]
     SSOT -->|"load_s3_to_duckdb.py<br/>(--load-type full)"| DuckRaw["DuckDB<br/>COLLECTION.RAW.*"]
     RawS3 -->|"load_s3_to_duckdb.py<br/>(--load-type incremental)"| DuckRaw
@@ -67,7 +67,7 @@ project-callisto/
     │   └── settings.yaml.example              # S3, DuckDB, and Kafka config template
     ├── data_dump_s3/
     │   ├── seed_s3_dump.py                    # Seeds files/*.csv -> s3://files/source_csv/
-    │   ├── entity_producer.py                 # Mutates S3 SSOT & emits CDC events to Kafka
+    │   ├── entity_producer.py                 # Mutates S3 SSOT & emits incremental source simulation events to Kafka
     │   └── entity_consumer.py                 # Consumes Kafka -> Parquet batches in SeaweedFS
     ├── data_ingestion/
     │   └── load_s3_to_duckdb.py               # Full & incremental S3 -> DuckDB loader + audit log
@@ -110,17 +110,17 @@ docker compose up -d
 
 *(Ensure the `files`, `retail-raw`, and `raw-landing` buckets exist in SeaweedFS.)*
 
-### 3. Seed SSOT Data & Stream CDC Events
+### 3. Seed SSOT Data & Stream Incremental Source Simulation Events
 Using your Python virtual environment (`script/venv/bin/python`):
 
 ```bash
-# 1. Seed initial CSVs with CDC metadata (is_deleted, _op, updated_at) to s3://files/source_csv/
+# 1. Seed initial CSVs with incremental source simulation metadata (is_deleted, _op, updated_at) to s3://files/source_csv/
 script/venv/bin/python script/data_dump_s3/seed_s3_dump.py
 
 # 2. Start the Kafka -> S3 Parquet consumer (in terminal 1)
 script/venv/bin/python script/data_dump_s3/entity_consumer.py
 
-# 3. Emit relational INSERT / UPDATE / DELETE CDC events (in terminal 2)
+# 3. Emit relational INSERT / UPDATE / DELETE incremental source simulation events (in terminal 2)
 script/venv/bin/python script/data_dump_s3/entity_producer.py
 ```
 
